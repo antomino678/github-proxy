@@ -32,7 +32,7 @@ public class RepositoryServiceTest {
         when(githubClient.getRepository("antomino678", "medicalclinic"))
                 .thenReturn(new GithubRepositoryDto("antomino678/medicalclinic",
                         "Medical clinic API",
-                        "https://github.com/antomino678/medicalclinic.git",
+                        "https://github.com/antomino678/medicalclinic",
                         50L,
                         createdAt));
 
@@ -42,7 +42,7 @@ public class RepositoryServiceTest {
         // then
         assertEquals("antomino678/medicalclinic", result.fullName());
         assertEquals("Medical clinic API", result.description());
-        assertEquals("https://github.com/antomino678/medicalclinic.git", result.cloneUrl());
+        assertEquals("https://github.com/antomino678/medicalclinic", result.cloneUrl());
         assertEquals(50L, result.stars());
         assertEquals(createdAt, result.createdAt());
     }
