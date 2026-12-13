@@ -2,7 +2,6 @@ package com.antomino678.github_proxy.controller;
 
 import com.antomino678.github_proxy.dto.ErrorMessageDto;
 import com.antomino678.github_proxy.dto.RepositoryInfoDto;
-import com.antomino678.github_proxy.service.RepositoryImportService;
 import com.antomino678.github_proxy.service.RepositoryService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -19,7 +18,6 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class RepositoryController {
     private final RepositoryService repositoryService;
-    private final RepositoryImportService repositoryImportService;
 
     @Operation(summary = "Get GitHub repository details")
     @ApiResponse(responseCode = "200", description = "Repository found",
@@ -28,9 +26,9 @@ public class RepositoryController {
             content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorMessageDto.class)))
     @ApiResponse(responseCode = "502", description = "GitHub API is unavailable",
             content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorMessageDto.class)))
-    @GetMapping("/{owner}/{repository}")
-    public RepositoryInfoDto getRepository(@PathVariable("owner") String owner, @PathVariable("repository") String repository) {
-        return repositoryService.getRepository(owner, repository);
+    @GetMapping("/{owner}/{repository-name}")
+    public RepositoryInfoDto getRepository(@PathVariable("owner") String owner, @PathVariable("repository-name") String repositoryName) {
+        return repositoryService.getRepository(owner, repositoryName);
     }
 
     @Operation(summary = "Save GitHub repository details in local database")
@@ -42,9 +40,9 @@ public class RepositoryController {
             content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorMessageDto.class)))
     @ApiResponse(responseCode = "502", description = "GitHub API is unavailable",
             content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorMessageDto.class)))
-    @PostMapping("/{owner}/{repository}")
+    @PostMapping("/{owner}/{repository-name}")
     @ResponseStatus(HttpStatus.CREATED)
-    RepositoryInfoDto saveRepository(@PathVariable String owner, @PathVariable String repository) {
-        return repositoryImportService.addRepository(owner, repository);
+    RepositoryInfoDto saveRepository(@PathVariable String owner, @PathVariable("repository-name") String repositoryName) {
+        return repositoryService.addRepository(owner, repositoryName);
     }
 }

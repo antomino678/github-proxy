@@ -2,7 +2,6 @@ package com.antomino678.github_proxy.controller;
 
 import com.antomino678.github_proxy.dto.RepositoryInfoDto;
 import com.antomino678.github_proxy.exception.RepositoryAlreadyExistsException;
-import com.antomino678.github_proxy.service.RepositoryImportService;
 import com.antomino678.github_proxy.service.RepositoryService;
 import feign.FeignException;
 import org.junit.jupiter.api.Test;
@@ -25,9 +24,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 public class RepositoryControllerTest {
     @MockitoBean
     private RepositoryService repositoryService;
-
-    @MockitoBean
-    private RepositoryImportService repositoryImportService;
 
     @Autowired
     private MockMvc mockMvc;
@@ -77,7 +73,7 @@ public class RepositoryControllerTest {
     @Test
     void saveRepository_RepositoryExistsOnGithub_CreatedReturned() throws Exception {
         // given
-        when(repositoryImportService.addRepository("antomino678", "medicalclinic"))
+        when(repositoryService.addRepository("antomino678", "medicalclinic"))
                 .thenReturn(new RepositoryInfoDto("antomino678/medicalclinic",
                         "Medical clinic API",
                         "https://github.com/antomino678/medicalclinic",
@@ -97,7 +93,7 @@ public class RepositoryControllerTest {
     @Test
     void saveRepository_RepositoryAlreadySaved_ConflictReturned() throws Exception {
         // given
-        when(repositoryImportService.addRepository("antomino678", "medicalclinic"))
+        when(repositoryService.addRepository("antomino678", "medicalclinic"))
                 .thenThrow(new RepositoryAlreadyExistsException("antomino678", "medicalclinic"));
 
         // when and then
@@ -110,7 +106,7 @@ public class RepositoryControllerTest {
     @Test
     void saveRepository_RepositoryDoesNotExistOnGithub_NotFoundReturned() throws Exception {
         // given
-        when(repositoryImportService.addRepository("antomino678", "medicalclinic"))
+        when(repositoryService.addRepository("antomino678", "medicalclinic"))
                 .thenThrow(FeignException.NotFound.class);
 
         // when and then
@@ -122,7 +118,7 @@ public class RepositoryControllerTest {
     @Test
     void saveRepository_GithubUnavailable_BadGatewayReturned() throws Exception {
         // given
-        when(repositoryImportService.addRepository("antomino678", "medicalclinic"))
+        when(repositoryService.addRepository("antomino678", "medicalclinic"))
                 .thenThrow(FeignException.class);
 
         // when and then

@@ -27,8 +27,8 @@ public class LocalRepositoryController {
             content = @Content(mediaType = "application/json", schema = @Schema(implementation = RepositoryInfoDto.class)))
     @ApiResponse(responseCode = "404", description = "Repository not found in local database",
             content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorMessageDto.class)))
-    @GetMapping("/{owner}/{repository}")
-    public RepositoryInfoDto getRepository(@PathVariable String owner, @PathVariable String repository) {
-        return localRepositoryService.getRepository(owner, repository);
+    @GetMapping("/{owner}/{repository-name}")
+    public RepositoryInfoDto getRepository(@PathVariable String owner, @PathVariable("repository-name") String repositoryName) {
+        return localRepositoryService.getRepository(owner, repositoryName);
     }
 }
