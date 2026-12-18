@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
 @FeignClient(value = "github",
-        url = "https://api.github.com/",
+        url = "${github.api.url}",
         configuration = GithubClientConfig.class,
         fallbackFactory = GithubClientFallbackFactory.class
 )
