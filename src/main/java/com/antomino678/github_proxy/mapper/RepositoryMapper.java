@@ -10,4 +10,5 @@ public interface RepositoryMapper {
     RepositoryInfoDto toDto(GithubRepositoryDto githubRepositoryDto);
     RepositoryInfoDto toDto(RepositoryEntity repositoryEntity);
     RepositoryEntity toEntity(GithubRepositoryDto githubRepositoryDto);
+    GithubRepositoryDto toGithubRepositoryDto(RepositoryEntity repositoryEntity);
 }

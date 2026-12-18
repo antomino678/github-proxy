@@ -29,6 +29,7 @@ public class RepositoryServiceTest {
     @BeforeEach
     void setup() {
         this.githubClient = Mockito.mock(GithubClient.class);
+        this.repositoryJpaRepository = Mockito.mock(RepositoryJpaRepository.class);
         this.repositoryMapper = Mappers.getMapper(RepositoryMapper.class);
         this.repositoryService = new RepositoryService(githubClient, repositoryMapper, repositoryJpaRepository);
     }
